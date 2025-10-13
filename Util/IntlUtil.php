@@ -123,7 +123,7 @@ class IntlUtil {
 		//Set styles
 		static $styles = [
 			'decimal' => \NumberFormatter::DECIMAL,
-			'currency' => \NumberFormatter::CURRENCY,
+			#'currency' => \NumberFormatter::CURRENCY,
 			'percent' => \NumberFormatter::PERCENT,
 			'scientific' => \NumberFormatter::SCIENTIFIC,
 			'spellout' => \NumberFormatter::SPELLOUT,
@@ -150,7 +150,7 @@ class IntlUtil {
 			'int32' => \NumberFormatter::TYPE_INT32,
 			'int64' => \NumberFormatter::TYPE_INT64,
 			'double' => \NumberFormatter::TYPE_DOUBLE,
-			'currency' => \NumberFormatter::TYPE_CURRENCY
+			#'currency' => \NumberFormatter::TYPE_CURRENCY
 		];
 
 		//Get formatter
