@@ -24,7 +24,7 @@ services:
     # Register file util service
     rapsyspack.file_util:
         class: 'Rapsys\PackBundle\Util\FileUtil'
-        arguments: [ '@rapsyspack.image_util', '@rapsyspack.intl_util', '@translator' ]
+        arguments: [ '@service_container', '@rapsyspack.image_util', '@rapsyspack.intl_util', '@router', '@rapsyspack.slugger_util', '@translator' ]
         public: true
     # Register image util service
     rapsyspack.image_util:
