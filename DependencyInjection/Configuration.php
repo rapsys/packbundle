@@ -110,6 +110,16 @@ class Configuration implements ConfigurationInterface {
 				'lemon' => dirname(__DIR__).'/public/woff2/lemon.woff2',
 				'notoemoji' => dirname(__DIR__).'/public/woff2/notoemoji.woff2'
 			],
+			'formats' => [
+				'ico',
+				'jpeg',
+				'jpg',
+				'png',
+				'svg',
+				'tiff',
+				'webm',
+				'webp',
+			],
 			'map' => [
 				'border' => '#00c3f9',
 				'fill' => '#cff',
@@ -166,6 +176,7 @@ class Configuration implements ConfigurationInterface {
 				'transport' => 'http://a.tile.thunderforest.com/transport/{Z}/{X}/{Y}.png'
 			],
 			'thumb' => [
+				'format' => 'jpeg',
 				'height' => 128,
 				'width' => 128
 			],
@@ -310,6 +321,11 @@ class Configuration implements ConfigurationInterface {
 						->defaultValue($defaults['fonts'])
 						->scalarPrototype()->end()
 					->end()
+					->arrayNode('formats')
+						->treatNullLike([])
+						->defaultValue($defaults['formats'])
+						->scalarPrototype()->end()
+					->end()
 					->arrayNode('map')
 						->addDefaultsIfNotSet()
 						->children()
@@ -371,6 +387,7 @@ class Configuration implements ConfigurationInterface {
 						->addDefaultsIfNotSet()
 						->children()
 							->scalarNode('height')->cannotBeEmpty()->defaultValue($defaults['thumb']['height'])->end()
+							->scalarNode('format')->cannotBeEmpty()->defaultValue($defaults['thumb']['format'])->end()
 							->scalarNode('width')->cannotBeEmpty()->defaultValue($defaults['thumb']['width'])->end()
 						->end()
 					->end()
