@@ -30,10 +30,10 @@ class ContactType extends CaptchaType {
 	public function buildForm(FormBuilderInterface $builder, array $options): void {
 		//Add fields
 		$builder
-			->add('name', TextType::class, ['attr' => ['placeholder' => 'Your name'], 'constraints' => [new NotBlank(['message' => 'Please provide your name'])]])
-			->add('subject', TextType::class, ['attr' => ['placeholder' => 'Subject'], 'constraints' => [new NotBlank(['message' => 'Please provide your subject'])]])
-			->add('mail', EmailType::class, ['attr' => ['placeholder' => 'Your mail'], 'constraints' => [new NotBlank(['message' => 'Please provide a valid mail']), new Email(['message' => 'Your mail doesn\'t seems to be valid'])]])
-			->add('message', TextareaType::class, ['attr' => ['placeholder' => 'Your message', 'cols' => 50, 'rows' => 15], 'constraints' => [new NotBlank(['message' => 'Please provide your message'])]])
+			->add('name', TextType::class, ['attr' => ['placeholder' => 'Your name'], 'required' => true])
+			->add('subject', TextType::class, ['attr' => ['placeholder' => 'Subject'], 'required' => true])
+			->add('mail', EmailType::class, ['attr' => ['placeholder' => 'Your mail'], 'required' => true, 'invalid_message' => 'Your mail doesn\'t seems to be valid'])
+			->add('message', TextareaType::class, ['attr' => ['placeholder' => 'Your message', 'cols' => 50, 'rows' => 15], 'required' => true])
 			->add('submit', SubmitType::class, ['label' => 'Send', 'attr' => ['class' => 'submit']]);
 
 		//Call parent
