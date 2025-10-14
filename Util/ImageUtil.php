@@ -73,10 +73,10 @@ class ImageUtil {
 		$a = $random % 10;
 
 		//Set b
-		$b = $random / 10 % 10;
+		$b = intval($random / 10) % 10;
 
 		//Set c
-		$c = $random / 100 % 10;
+		$c = intval($random / 100) % 10;
 
 		//Set equation
 		$equation = $a.' * '.$b.' + '.$c;
