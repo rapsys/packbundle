@@ -224,7 +224,7 @@ class Configuration implements ConfigurationInterface {
 								->children()
 									->scalarNode('max_redirects')->defaultValue($defaults['context']['http']['max_redirects'])->end()
 									->scalarNode('timeout')->defaultValue($defaults['context']['http']['timeout'])->end()
-									->scalarNode('user_agent')->cannotBeEmpty()->defaultValue($defaults['context']['http']['user_agent'])->end()
+									->scalarNode('user_agent')->defaultValue($defaults['context']['http']['user_agent'])->end()
 								->end()
 							->end()
 						->end()
