@@ -5,7 +5,7 @@ rapsyspack_captcha:
     methods: GET
 
 rapsyspack_css:
-    path: '/bundles/rapsyspack/pack/css/{file<[a-zA-Z0-9]+>}.{!_format<css>?css}'
+    path: '/bundles/rapsyspack/css/{file<[a-zA-Z0-9]+>}.{!_format<css>?css}'
     methods: GET
 
 rapsyspack_download:
@@ -19,11 +19,11 @@ rapsyspack_facebook:
     methods: GET
 
 rapsyspack_img:
-    path: '/bundles/rapsyspack/pack/img/{file<[a-zA-Z0-9]+>}.{!_format<(jpeg|png|webp)>}'
+    path: '/bundles/rapsyspack/image/{file<[a-zA-Z0-9]+>}.{!_format<(jpeg|png|webp)>}'
     methods: GET
 
 rapsyspack_js:
-    path: '/bundles/rapsyspack/pack/js/{file<[a-zA-Z0-9]+>}.{!_format<js>?js}'
+    path: '/bundles/rapsyspack/js/{file<[a-zA-Z0-9]+>}.{!_format<js>?js}'
     methods: GET
 
 rapsyspack_map:

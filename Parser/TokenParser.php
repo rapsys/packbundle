@@ -77,7 +77,7 @@ class TokenParser extends AbstractTokenParser {
 		$this->filters = $config['filters'][$prefix];
 
 		//Set output
-		$this->output = $config['public'].'/'.$config['prefixes']['pack'].'/'.$config['prefixes'][$prefix].'/*.'.$prefix;
+		$this->output = $config['public'].'/'.$config['prefixes'][$prefix].'/*.'.$prefix;
 
 		//Set route
 		$this->route = $config['routes'][$prefix];

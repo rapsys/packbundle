@@ -156,10 +156,9 @@ class Configuration implements ConfigurationInterface {
 				'captcha' => 'captcha',
 				'css' => 'css',
 				'facebook' => 'facebook',
-				'img' => 'img',
+				'img' => 'image',
 				'map' => 'map',
 				'multi' => 'multi',
-				'pack' => 'pack',
 				'thumb' => 'thumb',
 				'js' => 'js'
 			],
