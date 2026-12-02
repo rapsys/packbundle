@@ -55,7 +55,7 @@ class Configuration implements ConfigurationInterface {
 				'http' => [
 					'max_redirects' => $_ENV['RAPSYSPACK_REDIRECT'] ?? 20,
 					'timeout' => $_ENV['RAPSYSPACK_TIMEOUT'] ?? (($timeout = ini_get('default_socket_timeout')) !== false && $timeout !== '' ? (float)$timeout : 60),
-					'user_agent' => $_ENV['RAPSYSPACK_AGENT'] ?? (($agent = ini_get('user_agent')) !== false && $agent !== '' ? (string)$agent : $alias.'/'.($version = RapsysPackBundle::getVersion()))
+					'user_agent' => ($_ENV['RAPSYSPACK_AGENT'] ?? '') ?: (($agent = (string) ini_get('user_agent')) ?: $alias.'/'.($version = RapsysPackBundle::getVersion()))
 				]
 			],
 			'facebook' => [
