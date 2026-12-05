@@ -11,8 +11,9 @@
 
 namespace Rapsys\PackBundle\Util;
 
-use Twig\Error\SyntaxError;
 use Twig\Environment;
+use Twig\Error\SyntaxError;
+use Twig\Extension\CoreExtension;
 
 /**
  * Manages intl conversions
@@ -32,9 +33,10 @@ class IntlUtil {
 	/**
 	 * Format date
 	 */
-	public function date(Environment $env, \DateTime $date, string $dateFormat = 'medium', string $timeFormat = 'medium', ?string $locale = null, \IntlTimeZone|\DateTimeZone|string|null $timezone = null, ?string $calendar = null, ?string $pattern = null) {
+	public function date(Environment $env, \DateTimeInterface $date, string $dateFormat = 'medium', string $timeFormat = 'medium', ?string $locale = null, \IntlTimeZone|\DateTimeZone|string|null $timezone = null, ?string $calendar = null, ?string $pattern = null) {
 		//Get converted date
-		$date = twig_date_converter($env, $date, $timezone);
+		//XXX: was twig_date_converter($env, $date, $timezone) before it went deprecated in twig 3.9
+		$date = $env->getExtension(CoreExtension::class)->convertDate($date, $timezone);
 
 		//Set date and time formatters
 		$formatters = [
